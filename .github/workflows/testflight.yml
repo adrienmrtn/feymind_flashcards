@@ -31,6 +31,12 @@ concurrency:
   group: testflight
   cancel-in-progress: false
 
+# **L'app envoyée est celle du dépôt adrienmrtn/Micabo**, au commit épinglé ici. Changer ce
+# commit suffit à envoyer une nouvelle version : ce fichier est dans les chemins surveillés.
+env:
+  APP_REPOSITORY: adrienmrtn/Micabo
+  APP_REF: 3702d6d0fd3052841326d2796aa76d39f4783b00
+
 jobs:
   # Lecture seule, à chaque déclenchement : l'équipe, le prochain numéro de build et ce que
   # la clé voit des certificats. Sur une branche, c'est tout ce qui tourne.
@@ -66,6 +72,14 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Le code de l'app, à côté des scripts de ce dépôt.
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ env.APP_REPOSITORY }}
+          ref: ${{ env.APP_REF }}
+          path: micabo-app
+          persist-credentials: false
+
       - name: Choisir Xcode
         run: |
           XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
@@ -83,13 +97,6 @@ jobs:
         id: prep
         run: node store/testflight.mjs
 
-      # Comme Xcode Cloud : le commit court, affiché dans Profil → À propos.
-      - name: Graver le commit
-        env:
-          CI_COMMIT: ${{ github.sha }}
-          CI_PRIMARY_REPOSITORY_PATH: ${{ github.workspace }}
-        run: sh ci_scripts/ci_post_clone.sh
-
       - name: Archiver
         env:
           TEAM: ${{ steps.prep.outputs.team }}
@@ -99,7 +106,7 @@ jobs:
           auth=(-allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$ASC_KEY_ID")
           [ -n "$ASC_ISSUER_ID" ] && auth+=(-authenticationKeyIssuerID "$ASC_ISSUER_ID")
           if ! xcodebuild archive \
-              -project Micabo.xcodeproj -scheme Micabo -configuration Release \
+              -project micabo-app/Micabo.xcodeproj -scheme Micabo -configuration Release \
               -destination 'generic/platform=iOS' \
               -archivePath "$RUNNER_TEMP/Micabo.xcarchive" \
               "${auth[@]}" \
@@ -107,7 +114,7 @@ jobs:
               CURRENT_PROJECT_VERSION="$BUILD" \
               INFOPLIST_KEY_ITSAppUsesNonExemptEncryption=NO \
               > "$RUNNER_TEMP/archive.log" 2>&1; then
-            grep -E "error|Error|provisioning|Provisioning|certificate|Certificate" "$RUNNER_TEMP/archive.log" | grep -v "^\s*$" | tail -60
+            grep -E "error|Error|provisioning|Provisioning|certificate|Certificate" "$RUNNER_TEMP/archive.log" | grep -v "^\s*$" | sort -u | tail -200
             echo "::error::L'archive a échoué (voir les lignes ci-dessus)."
             exit 1
           fi
