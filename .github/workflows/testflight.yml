@@ -36,6 +36,7 @@ concurrency:
 env:
   APP_REPOSITORY: adrienmrtn/Micabo
   APP_REF: d2bd2db7818eb67df1b08afe05075ad7ce170e1f
+  BUILD_FLOOR: "194"
 
 jobs:
   # Lecture seule, à chaque déclenchement : l'équipe, le prochain numéro de build et ce que

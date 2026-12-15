@@ -102,7 +102,9 @@ try {
 // Le numéro de build : au-dessus de tout ce qu'Apple a déjà reçu pour cette app.
 const builds = await asc.getAll(`/v1/builds?filter[app]=${app.id}&limit=200&fields[builds]=version`);
 const highest = Math.max(0, ...builds.data.map((item) => Number.parseInt(item.attributes?.version ?? "0", 10) || 0));
-const build = highest + 1;
+// BUILD_FLOOR : un numéro déjà envoyé qu'Apple ne liste pas encore (traitement en cours ou refusé).
+const floor = Number.parseInt(process.env.BUILD_FLOOR ?? "0", 10) || 0;
+const build = Math.max(highest, floor) + 1;
 console.log(`Builds déjà reçus : ${builds.data.length}, le plus haut ${highest}. Ce build : ${build}.`);
 
 // La clé, au format attendu par xcodebuild : AuthKey_<ID>.p8, en PEM.
