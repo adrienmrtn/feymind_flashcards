@@ -35,8 +35,7 @@ concurrency:
 # commit suffit à envoyer une nouvelle version : ce fichier est dans les chemins surveillés.
 env:
   APP_REPOSITORY: adrienmrtn/Micabo
-  APP_REF: ec34d322911045e310d8462f1e0ed318047dcbda
-  BUILD_FLOOR: "194"
+  APP_REF: db7d820e60658defc48ace728322baf0d3114496
 
 jobs:
   # Lecture seule, à chaque déclenchement : l'équipe, le prochain numéro de build et ce que
