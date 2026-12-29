@@ -39,7 +39,7 @@ leçon à sa première ouverture (et s'ouvre quand même hors ligne).
 collé ; les imports sont Pro. La porte est tenue par l'app (`LessonAllowance`) et par le
 serveur (`begin_lesson`).
 
-**Vérifier sans Xcode.** Chaque push sur `main` ou `claude/**` passe par
+**Vérifier sans Xcode.** À la main (Actions → « iOS » → Run workflow),
 `.github/workflows/ios.yml` : compilation, tests sur le dernier simulateur iPhone, et des rendus
 d'écran en PNG (`RenderGalleryTests`, artefact « rendus », et dans le journal en JPEG que
 `scripts/ci-renders.py` remet en images).

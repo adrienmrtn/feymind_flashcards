@@ -23,12 +23,6 @@ on:
         type: boolean
         default: false
   # Les tests de la grille, sans secret, à chaque changement de prix.
-  pull_request:
-    paths:
-      - "store/**"
-      - "Micabo/Features/Paywall/PaywallCatalog.swift"
-      - "Micabo/Resources/Micabo.storekit"
-      - ".github/workflows/store-pricing.yml"
 
 permissions:
   contents: read

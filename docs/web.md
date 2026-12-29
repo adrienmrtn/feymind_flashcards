@@ -1540,4 +1540,4 @@ Rien de nouveau n'est à créer ; tout est à vérifier.
    cinq à dix — le même réglage que la génération d'avant, déjà accepté par le projet Vercel.
 6. **Les anciennes adresses redirigent** ; les Redirect URLs Supabase et le `noindex` de `/app` ne
    bougent pas.
-7. **`web.yml`** fait tourner `pnpm verify` à chaque push ; un lot ne se fusionne pas rouge.
+7. **`web.yml`** fait tourner `pnpm verify`, à la main (Actions → « Web ») ; un lot ne se fusionne pas rouge.

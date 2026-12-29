@@ -60,7 +60,7 @@ pnpm dev          # http://localhost:3000
 pnpm test         # @micabo/core puis le site (vitest)
 pnpm typecheck
 pnpm build
-pnpm verify       # les trois d'un coup, dans l'ordre où ils échouent le mieux — ce que web.yml fait à chaque push
+pnpm verify       # les trois d'un coup, dans l'ordre où ils échouent le mieux — ce que web.yml fait, à la main
 ```
 
 ## Les textes, dans les cinq langues

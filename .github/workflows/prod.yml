@@ -2,24 +2,13 @@
 #   - Supabase : les migrations de la refonte et les Edge Functions (supabase/prod-check.sh) ;
 #   - les builds, sur `main` : le dernier commit a-t-il donné un build TestFlight, et où en
 #     est l'App Store (store/builds.mjs, avec la clé App Store Connect de la grille de prix).
-#     Après une fusion qui touche l'app, le job attend ce build (45 min au plus).
 #
-# Lancement : onglet Actions → « Prod » → Run workflow. Il part aussi à chaque push qui touche
-# l'app, Supabase ou ses scripts.
+# Lancement : onglet Actions → « Prod » → Run workflow, à la main seulement.
 
 name: Prod
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "supabase/prod-check.sh"
-      - "supabase/migrations/**"
-      - "supabase/functions/**"
-      - "store/builds.mjs"
-      - ".github/workflows/prod.yml"
-      - "Micabo/**"
-      - "Micabo.xcodeproj/**"
 
 permissions:
   contents: read

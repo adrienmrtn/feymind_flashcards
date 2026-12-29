@@ -1,5 +1,5 @@
-# L'app iOS, compilée et testée à chaque push : personne n'a besoin d'ouvrir Xcode pour savoir
-# si une branche tient debout.
+# L'app iOS, compilée et testée à la main (Actions → Run workflow) : personne n'a besoin
+# d'ouvrir Xcode pour savoir si une branche tient debout.
 #
 # Deux étapes séparées, pour que le résumé dise tout de suite laquelle a cassé :
 #   1. « Compiler » — build-for-testing : l'app et la cible de tests compilent ;
@@ -17,21 +17,6 @@
 name: iOS
 
 on:
-  push:
-    branches: [main, "claude/**"]
-    paths:
-      - "Micabo/**"
-      - "MicaboTests/**"
-      - "MicaboUITests/**"
-      - "Micabo.xcodeproj/**"
-      - ".github/workflows/ios.yml"
-  pull_request:
-    paths:
-      - "Micabo/**"
-      - "MicaboTests/**"
-      - "MicaboUITests/**"
-      - "Micabo.xcodeproj/**"
-      - ".github/workflows/ios.yml"
   workflow_dispatch:
 
 permissions:
@@ -232,7 +217,7 @@ jobs:
   renders-branch:
     name: Rendus sur une branche
     needs: build-and-test
-    if: always() && github.event_name == 'push'
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

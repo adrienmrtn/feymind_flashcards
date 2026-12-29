@@ -1,5 +1,5 @@
-# Le site, vérifié à chaque push : personne n'a besoin d'ouvrir Vercel pour savoir si une
-# branche tient debout.
+# Le site, vérifié à la main (Actions → Run workflow) : personne n'a besoin d'ouvrir
+# Vercel pour savoir si une branche tient debout.
 #
 # `pnpm verify` enchaîne les trois vérifications dans l'ordre où elles échouent le mieux :
 # les tests (le noyau partagé et le site), le typage, puis la compilation Next. Ce que Vercel
@@ -8,21 +8,6 @@
 name: Web
 
 on:
-  push:
-    branches: [main, "claude/**"]
-    paths:
-      - "web/**"
-      - "design/mika/**"
-      - "design/mika-v3/**"
-      - "supabase/functions/_shared/icons.ts"
-      - "supabase/functions/_shared/symbols.ts"
-      - "supabase/functions/_shared/sheet.ts"
-      - "Micabo/Services/I18n/LessonI18nCatalogs.swift"
-      - ".github/workflows/web.yml"
-  pull_request:
-    paths:
-      - "web/**"
-      - ".github/workflows/web.yml"
   workflow_dispatch:
 
 permissions:

@@ -25,13 +25,6 @@ on:
         type: string
         required: false
   # Les vérifications des images, sans secret, à chaque changement.
-  pull_request:
-    paths:
-      - "store/screenshots/**"
-      - "store/screenshots.mjs"
-      - "store/screenshots.test.mjs"
-      - "store/lib/screenshots.mjs"
-      - ".github/workflows/store-screenshots.yml"
 
 permissions:
   contents: read

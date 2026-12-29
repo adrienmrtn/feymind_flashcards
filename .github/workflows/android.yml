@@ -1,8 +1,8 @@
 # **Android, compilé et envoyé sur Google Play sans ouvrir Android Studio.**
 #
-# À chaque push qui touche `android/`, l'app est compilée en `.aab` (le format de Google Play)
-# et gardée en artefact — c'est ce fichier qu'on dépose à la main la toute première fois.
-# Ensuite, avec « [play] » dans le message du commit (ou Actions → « Android » → Run workflow),
+# Un push ordinaire ne lance rien. L'app est compilée en `.aab` (le format de Google Play) et
+# gardée en artefact — c'est ce fichier qu'on dépose à la main la toute première fois.
+# Avec « [play] » dans le message du commit (ou Actions → « Android » → Run workflow),
 # le build part tout seul dans le **test interne** de Google Play, l'équivalent de TestFlight.
 # « [play-listing] » envoie en plus la fiche (textes des 26 langues, captures, icône, bannière)
 # depuis `android/play/metadata`.
@@ -31,7 +31,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: android-${{ github.ref }}
+  # Un push ordinaire ne lance rien : il ne doit pas non plus annuler un build en cours.
+  group: android-${{ github.ref }}-${{ (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[play')) && 'run' || github.run_id }}
   cancel-in-progress: true
 
 env:
@@ -44,6 +45,10 @@ env:
 jobs:
   build:
     name: Compiler et envoyer
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      || contains(github.event.head_commit.message, '[play]')
+      || contains(github.event.head_commit.message, '[play-listing]')
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:
